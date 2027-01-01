@@ -11,6 +11,16 @@ metadata:
 
 Production relational SQL engineering covering keyset seek pagination, concurrent transactional outbox claiming with `FOR UPDATE SKIP LOCKED`, sargable predicates, `CREATE INDEX CONCURRENTLY`, and window functions.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-sql.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/sql/scripts/check-sql.mjs --json || node "$HOME/.agents/skills/sql/scripts/check-sql.mjs" --json || node "%USERPROFILE%/.agents/skills/sql/scripts/check-sql.mjs" --json || node .claude/skills/sql/scripts/check-sql.mjs --json || node .cursor/skills/sql/scripts/check-sql.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/sql/scripts/check-sql.mjs`, `.claude/skills/sql/scripts/check-sql.mjs`, `.cursor/skills/sql/scripts/check-sql.mjs` and global `-g` installs at `~/.agents/skills/sql/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Building single-pass rolling totals, rankings, and deduplication using SQL window functions (`OVER (...)`)
 - Reading `EXPLAIN (ANALYZE, BUFFERS)` plans to fix row-estimation skew, hash spills, and lock waits
 - Shipping zero-downtime DDL using `CREATE INDEX CONCURRENTLY`, `NOT VALID` constraints, and `lock_timeout`
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-sql.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/sql/scripts/check-sql.mjs --json || node .claude/skills/sql/scripts/check-sql.mjs --json || node .cursor/skills/sql/scripts/check-sql.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/sql/scripts/check-sql.mjs`, `.claude/skills/sql/scripts/check-sql.mjs`, or `.cursor/skills/sql/scripts/check-sql.mjs`.)*
 
 ## Architecture & Implementation Rules
 

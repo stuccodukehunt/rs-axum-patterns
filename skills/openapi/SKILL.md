@@ -11,6 +11,16 @@ metadata:
 
 Contract-first OpenAPI 3.1.0 API specification engineering with JSON Schema 2020-12 typing, RFC 9457 Problem Details error models, idempotent write headers, and breaking-change lint gates.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-openapi.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/openapi/scripts/check-openapi.mjs --json || node "$HOME/.agents/skills/openapi/scripts/check-openapi.mjs" --json || node "%USERPROFILE%/.agents/skills/openapi/scripts/check-openapi.mjs" --json || node .claude/skills/openapi/scripts/check-openapi.mjs --json || node .cursor/skills/openapi/scripts/check-openapi.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/openapi/scripts/check-openapi.mjs`, `.claude/skills/openapi/scripts/check-openapi.mjs`, `.cursor/skills/openapi/scripts/check-openapi.mjs` and global `-g` installs at `~/.agents/skills/openapi/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Specifying reusable `Idempotency-Key` headers, cursor pagination parameters, and Bearer security schemes in `components`
 - Automating Spectral / Redocly OpenAPI linting and `oasdiff` breaking-change gates in pull request CI
 - Migrating legacy OpenAPI 3.0 `nullable: true` schemas cleanly to JSON Schema 2020-12 type arrays in OpenAPI 3.1
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-openapi.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/openapi/scripts/check-openapi.mjs --json || node .claude/skills/openapi/scripts/check-openapi.mjs --json || node .cursor/skills/openapi/scripts/check-openapi.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/openapi/scripts/check-openapi.mjs`, `.claude/skills/openapi/scripts/check-openapi.mjs`, or `.cursor/skills/openapi/scripts/check-openapi.mjs`.)*
 
 ## Architecture & Implementation Rules
 

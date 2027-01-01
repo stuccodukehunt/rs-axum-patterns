@@ -11,6 +11,16 @@ metadata:
 
 Production Go 1.23+ backend service engineering covering `http.Server` timeout hardening, `context.Context` deadline propagation, bounded `errgroup` fanout, wrapped errors, and graceful drain.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-golang.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/golang/scripts/check-golang.mjs --json || node "$HOME/.agents/skills/golang/scripts/check-golang.mjs" --json || node "%USERPROFILE%/.agents/skills/golang/scripts/check-golang.mjs" --json || node .claude/skills/golang/scripts/check-golang.mjs --json || node .cursor/skills/golang/scripts/check-golang.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/golang/scripts/check-golang.mjs`, `.claude/skills/golang/scripts/check-golang.mjs`, `.cursor/skills/golang/scripts/check-golang.mjs` and global `-g` installs at `~/.agents/skills/golang/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Implementing zero-leak goroutine shutdown via `signal.NotifyContext` and `srv.Shutdown(shutdownCtx)`
 - Eliminating data races, unbuffered channel deadlocks, and unbounded `http.DefaultClient` calls in Go services
 - Emitting structured JSON observability logs using the standard library `log/slog` package
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-golang.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/golang/scripts/check-golang.mjs --json || node .claude/skills/golang/scripts/check-golang.mjs --json || node .cursor/skills/golang/scripts/check-golang.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/golang/scripts/check-golang.mjs`, `.claude/skills/golang/scripts/check-golang.mjs`, or `.cursor/skills/golang/scripts/check-golang.mjs`.)*
 
 ## Architecture & Implementation Rules
 
