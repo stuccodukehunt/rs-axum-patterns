@@ -1,12 +1,10 @@
 {
-  "name": "sql-skill-tools",
-  "version": "1.2.6",
+  "name": "@stuccodukehunt/sql-check",
+  "version": "2.4.0",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "scripts": {
-    "check": "node scripts/check-sql.mjs --json",
-    "check:strict": "node scripts/check-sql.mjs --strict",
-    "check:schema": "node scripts/check-sql.mjs --schema"
+  "dependencies": {
+    "@tsconfig/strictest": "^2.0.5"
   }
 }
