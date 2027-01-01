@@ -4,7 +4,7 @@ description: "Production HTTP REST API architecture covering opaque cursor pagin
 license: MIT
 metadata:
   category: "HTTP API Architecture"
-  version: "1.2.6"
+  version: "2.4.0"
 ---
 
 # REST API
@@ -21,6 +21,16 @@ Apply this skill when working on tasks involving:
 - Guarding mutating `POST` endpoints with `Idempotency-Key` request-body fingerprinting (`409 Conflict` on mismatch)
 - Standardizing error responses with `application/problem+json` (RFC 9457) and consistent machine-readable error codes
 - Configuring explicit `Cache-Control`, `Vary`, and `Retry-After` headers for CDN-friendly REST responses
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-rest-api.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/rest-api/scripts/check-rest-api.mjs --json || node .claude/skills/rest-api/scripts/check-rest-api.mjs --json || node .cursor/skills/rest-api/scripts/check-rest-api.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/rest-api/scripts/check-rest-api.mjs`, `.claude/skills/rest-api/scripts/check-rest-api.mjs`, or `.cursor/skills/rest-api/scripts/check-rest-api.mjs`.)*
 
 ## Architecture & Implementation Rules
 

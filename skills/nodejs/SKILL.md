@@ -4,7 +4,7 @@ description: "Production Node.js 22 LTS backend runtime engineering covering HTT
 license: MIT
 metadata:
   category: "JavaScript & TypeScript Server Runtimes"
-  version: "1.2.6"
+  version: "2.4.0"
 ---
 
 # Node.js
@@ -21,6 +21,16 @@ Apply this skill when working on tasks involving:
 - Implementing idempotent `SIGTERM`/`SIGINT` graceful shutdown using `/readyz` flips and `server.closeIdleConnections()`
 - Eliminating event-loop starvation, unhandled promise rejections, and backpressure drops in `node:stream` pipelines
 - Migrating Node.js services to native ESM `node:` built-in imports (`node:http`, `node:crypto`, `node:stream/promises`)
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-nodejs.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/nodejs/scripts/check-nodejs.mjs --json || node .claude/skills/nodejs/scripts/check-nodejs.mjs --json || node .cursor/skills/nodejs/scripts/check-nodejs.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/nodejs/scripts/check-nodejs.mjs`, `.claude/skills/nodejs/scripts/check-nodejs.mjs`, or `.cursor/skills/nodejs/scripts/check-nodejs.mjs`.)*
 
 ## Architecture & Implementation Rules
 

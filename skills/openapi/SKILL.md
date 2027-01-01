@@ -4,7 +4,7 @@ description: "Contract-first OpenAPI 3.1.0 API specification engineering with JS
 license: MIT
 metadata:
   category: "API Specifications & Contracts"
-  version: "1.2.6"
+  version: "2.4.0"
 ---
 
 # OpenAPI
@@ -21,6 +21,16 @@ Apply this skill when working on tasks involving:
 - Specifying reusable `Idempotency-Key` headers, cursor pagination parameters, and Bearer security schemes in `components`
 - Automating Spectral / Redocly OpenAPI linting and `oasdiff` breaking-change gates in pull request CI
 - Migrating legacy OpenAPI 3.0 `nullable: true` schemas cleanly to JSON Schema 2020-12 type arrays in OpenAPI 3.1
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-openapi.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/openapi/scripts/check-openapi.mjs --json || node .claude/skills/openapi/scripts/check-openapi.mjs --json || node .cursor/skills/openapi/scripts/check-openapi.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/openapi/scripts/check-openapi.mjs`, `.claude/skills/openapi/scripts/check-openapi.mjs`, or `.cursor/skills/openapi/scripts/check-openapi.mjs`.)*
 
 ## Architecture & Implementation Rules
 
