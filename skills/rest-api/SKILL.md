@@ -16,10 +16,10 @@ Production HTTP REST API architecture covering opaque cursor pagination, optimis
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-rest-api.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/rest-api/scripts/check-rest-api.mjs --json || node "$HOME/.agents/skills/rest-api/scripts/check-rest-api.mjs" --json || node "%USERPROFILE%/.agents/skills/rest-api/scripts/check-rest-api.mjs" --json || node .claude/skills/rest-api/scripts/check-rest-api.mjs --json || node .cursor/skills/rest-api/scripts/check-rest-api.mjs --json
+node .agents/skills/rest-api/scripts/check-rest-api.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/rest-api/scripts/check-rest-api.mjs`, `.claude/skills/rest-api/scripts/check-rest-api.mjs`, `.cursor/skills/rest-api/scripts/check-rest-api.mjs` and global `-g` installs at `~/.agents/skills/rest-api/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/rest-api/scripts/check-rest-api.mjs --json` or `node .cursor/skills/rest-api/scripts/check-rest-api.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-rest-api.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

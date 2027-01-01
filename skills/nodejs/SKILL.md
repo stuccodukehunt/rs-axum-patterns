@@ -16,10 +16,10 @@ Production Node.js 22 LTS backend runtime engineering covering HTTP keep-alive a
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-nodejs.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/nodejs/scripts/check-nodejs.mjs --json || node "$HOME/.agents/skills/nodejs/scripts/check-nodejs.mjs" --json || node "%USERPROFILE%/.agents/skills/nodejs/scripts/check-nodejs.mjs" --json || node .claude/skills/nodejs/scripts/check-nodejs.mjs --json || node .cursor/skills/nodejs/scripts/check-nodejs.mjs --json
+node .agents/skills/nodejs/scripts/check-nodejs.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/nodejs/scripts/check-nodejs.mjs`, `.claude/skills/nodejs/scripts/check-nodejs.mjs`, `.cursor/skills/nodejs/scripts/check-nodejs.mjs` and global `-g` installs at `~/.agents/skills/nodejs/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/nodejs/scripts/check-nodejs.mjs --json` or `node .cursor/skills/nodejs/scripts/check-nodejs.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-nodejs.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

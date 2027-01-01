@@ -16,10 +16,10 @@ Production relational SQL engineering covering keyset seek pagination, concurren
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-sql.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/sql/scripts/check-sql.mjs --json || node "$HOME/.agents/skills/sql/scripts/check-sql.mjs" --json || node "%USERPROFILE%/.agents/skills/sql/scripts/check-sql.mjs" --json || node .claude/skills/sql/scripts/check-sql.mjs --json || node .cursor/skills/sql/scripts/check-sql.mjs --json
+node .agents/skills/sql/scripts/check-sql.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/sql/scripts/check-sql.mjs`, `.claude/skills/sql/scripts/check-sql.mjs`, `.cursor/skills/sql/scripts/check-sql.mjs` and global `-g` installs at `~/.agents/skills/sql/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/sql/scripts/check-sql.mjs --json` or `node .cursor/skills/sql/scripts/check-sql.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-sql.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

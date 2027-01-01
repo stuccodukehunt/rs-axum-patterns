@@ -16,10 +16,10 @@ Contract-first OpenAPI 3.1.0 API specification engineering with JSON Schema 2020
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-openapi.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/openapi/scripts/check-openapi.mjs --json || node "$HOME/.agents/skills/openapi/scripts/check-openapi.mjs" --json || node "%USERPROFILE%/.agents/skills/openapi/scripts/check-openapi.mjs" --json || node .claude/skills/openapi/scripts/check-openapi.mjs --json || node .cursor/skills/openapi/scripts/check-openapi.mjs --json
+node .agents/skills/openapi/scripts/check-openapi.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/openapi/scripts/check-openapi.mjs`, `.claude/skills/openapi/scripts/check-openapi.mjs`, `.cursor/skills/openapi/scripts/check-openapi.mjs` and global `-g` installs at `~/.agents/skills/openapi/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/openapi/scripts/check-openapi.mjs --json` or `node .cursor/skills/openapi/scripts/check-openapi.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-openapi.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

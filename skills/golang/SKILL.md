@@ -16,10 +16,10 @@ Production Go 1.23+ backend service engineering covering `http.Server` timeout h
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-golang.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/golang/scripts/check-golang.mjs --json || node "$HOME/.agents/skills/golang/scripts/check-golang.mjs" --json || node "%USERPROFILE%/.agents/skills/golang/scripts/check-golang.mjs" --json || node .claude/skills/golang/scripts/check-golang.mjs --json || node .cursor/skills/golang/scripts/check-golang.mjs --json
+node .agents/skills/golang/scripts/check-golang.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/golang/scripts/check-golang.mjs`, `.claude/skills/golang/scripts/check-golang.mjs`, `.cursor/skills/golang/scripts/check-golang.mjs` and global `-g` installs at `~/.agents/skills/golang/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/golang/scripts/check-golang.mjs --json` or `node .cursor/skills/golang/scripts/check-golang.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-golang.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
