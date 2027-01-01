@@ -4,6 +4,7 @@
 // Repository Baseline Suite: stuccodukehunt/rs-axum-patterns (edition 3510f07bc02a)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "golang";
 const SKILL_TITLE = "Go (Golang)";

@@ -4,6 +4,7 @@
 // Repository Baseline Suite: stuccodukehunt/rs-axum-patterns (edition e3b5542e5bf6)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "rest-api";
 const SKILL_TITLE = "REST API";

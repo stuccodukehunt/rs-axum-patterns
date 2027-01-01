@@ -4,6 +4,7 @@
 // Repository Baseline Suite: stuccodukehunt/rs-axum-patterns (edition b7aa2a78094d)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "openapi";
 const SKILL_TITLE = "OpenAPI";

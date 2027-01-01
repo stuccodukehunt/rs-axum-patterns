@@ -4,6 +4,7 @@
 // Repository Baseline Suite: stuccodukehunt/rs-axum-patterns (edition 9813da6d4257)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "python";
 const SKILL_TITLE = "Python";

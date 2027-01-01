@@ -4,6 +4,7 @@
 // Repository Baseline Suite: stuccodukehunt/rs-axum-patterns (edition 2022247dedf7)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "tokio";
 const SKILL_TITLE = "Tokio";
