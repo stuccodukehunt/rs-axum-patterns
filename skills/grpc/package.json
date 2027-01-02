@@ -8,8 +8,5 @@
     "check": "node scripts/check-grpc.mjs --json",
     "check:strict": "node scripts/check-grpc.mjs --strict",
     "check:schema": "node scripts/check-grpc.mjs --schema"
-  },
-  "dependencies": {
-    "minimist": "^1.2.8"
   }
 }
