@@ -1,6 +1,6 @@
 ---
 name: cpp
-description: "Production modern C++20 backend systems engineering covering RAII resource lifetime safety, `std::span` non-owning buffer views, cooperative `std::stop_token` cancellation, and bounded queues."
+description: "Production modern C++20 backend systems engineering covering RAII resource lifetime safety, `std::span` non-owning buffer views, cooperative `std::stop_token` cancellation, and bounded queues. Includes bundled read-only workspace baseline inspector (`node .agents/skills/cpp/scripts/check-cpp.mjs --json`)."
 license: MIT
 metadata:
   category: "High-Performance Systems Languages"
@@ -11,7 +11,7 @@ metadata:
 
 Production modern C++20 backend systems engineering covering RAII resource lifetime safety, `std::span` non-owning buffer views, cooperative `std::stop_token` cancellation, and bounded queues.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add stuccodukehunt/rs-axum-patterns@cpp -y && node .agents/skills/cpp/scripts/check-cpp.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/cpp/scripts/check-cpp.mjs`, `.cursor/skills/cpp/scripts/check-cpp.mjs`, or `.claude/skills/cpp/scripts/check-cpp.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/cpp/scripts/check-cpp.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/cpp/scripts/check-cpp.mjs --json` (or `node .cursor/skills/cpp/scripts/check-cpp.mjs --json` / `node .claude/skills/cpp/scripts/check-cpp.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/cpp/scripts/check-cpp.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
@@ -92,9 +90,9 @@ class BoundedFrameQueue final {
     return true;
   }
 
-  [[nodiscard]] std::optional<Frame> pop_wait(std::stop_token tokens) {
+  [[nodiscard]] std::optional<Frame> pop_wait(std::stop_token token) {
     std::unique_lock lock(mu_);
-    cv_.wait(lock, tokens, [this] { return closed_ || !queue_.empty(); });
+    cv_.wait(lock, token, [this] { return closed_ || !queue_.empty(); });
     if (queue_.empty()) {
       return std::nullopt;
     }

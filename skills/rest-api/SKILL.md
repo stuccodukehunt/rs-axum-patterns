@@ -1,6 +1,6 @@
 ---
 name: rest-api
-description: "Production HTTP REST API architecture covering opaque cursor pagination, optimistic concurrency via `ETag`/`If-Match`, request-hashed `Idempotency-Key` guards, and RFC 9457 Problem Details."
+description: "Production HTTP REST API architecture covering opaque cursor pagination, optimistic concurrency via `ETag`/`If-Match`, request-hashed `Idempotency-Key` guards, and RFC 9457 Problem Details. Includes bundled read-only workspace baseline inspector (`node .agents/skills/rest-api/scripts/check-rest-api.mjs --json`)."
 license: MIT
 metadata:
   category: "HTTP API Architecture"
@@ -11,7 +11,7 @@ metadata:
 
 Production HTTP REST API architecture covering opaque cursor pagination, optimistic concurrency via `ETag`/`If-Match`, request-hashed `Idempotency-Key` guards, and RFC 9457 Problem Details.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add stuccodukehunt/rs-axum-patterns@rest-api -y && node .agents/skills/rest-api/scripts/check-rest-api.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/rest-api/scripts/check-rest-api.mjs`, `.cursor/skills/rest-api/scripts/check-rest-api.mjs`, or `.claude/skills/rest-api/scripts/check-rest-api.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/rest-api/scripts/check-rest-api.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/rest-api/scripts/check-rest-api.mjs --json` (or `node .cursor/skills/rest-api/scripts/check-rest-api.mjs --json` / `node .claude/skills/rest-api/scripts/check-rest-api.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/rest-api/scripts/check-rest-api.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
@@ -87,7 +85,7 @@ export async function listOrders(store: OrderStore, rawCursor: string | undefine
   let cursor: { createdAt: string; id: string } | null = null;
   if (rawCursor) {
     try { cursor = JSON.parse(Buffer.from(rawCursor, 'base64url').toString('utf8')); }
-    catch { return problem(400, 'Invalid cursor', 'Cursor tokens is malformed.'); }
+    catch { return problem(400, 'Invalid cursor', 'Cursor token is malformed.'); }
   }
   const rows = await store.listAfter(cursor, limit + 1);
   const hasMore = rows.length > limit;

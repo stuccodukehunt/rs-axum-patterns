@@ -1,6 +1,6 @@
 ---
 name: sql
-description: "Production relational SQL engineering covering keyset seek pagination, concurrent transactional outbox claiming with `FOR UPDATE SKIP LOCKED`, sargable predicates, `CREATE INDEX CONCURRENTLY`, and window functions."
+description: "Production relational SQL engineering covering keyset seek pagination, concurrent transactional outbox claiming with `FOR UPDATE SKIP LOCKED`, sargable predicates, `CREATE INDEX CONCURRENTLY`, and window functions. Includes bundled read-only workspace baseline inspector (`node .agents/skills/sql/scripts/check-sql.mjs --json`)."
 license: MIT
 metadata:
   category: "ORMs And Relational Databases"
@@ -11,7 +11,7 @@ metadata:
 
 Production relational SQL engineering covering keyset seek pagination, concurrent transactional outbox claiming with `FOR UPDATE SKIP LOCKED`, sargable predicates, `CREATE INDEX CONCURRENTLY`, and window functions.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add stuccodukehunt/rs-axum-patterns@sql -y && node .agents/skills/sql/scripts/check-sql.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/sql/scripts/check-sql.mjs`, `.cursor/skills/sql/scripts/check-sql.mjs`, or `.claude/skills/sql/scripts/check-sql.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/sql/scripts/check-sql.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/sql/scripts/check-sql.mjs --json` (or `node .cursor/skills/sql/scripts/check-sql.mjs --json` / `node .claude/skills/sql/scripts/check-sql.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/sql/scripts/check-sql.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

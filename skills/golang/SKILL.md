@@ -1,6 +1,6 @@
 ---
 name: golang
-description: "Production Go 1.23+ backend service engineering covering `http.Server` timeout hardening, `context.Context` deadline propagation, bounded `errgroup` fanout, wrapped errors, and graceful drain."
+description: "Production Go 1.23+ backend service engineering covering `http.Server` timeout hardening, `context.Context` deadline propagation, bounded `errgroup` fanout, wrapped errors, and graceful drain. Includes bundled read-only workspace baseline inspector (`node .agents/skills/golang/scripts/check-golang.mjs --json`)."
 license: MIT
 metadata:
   category: "Systems & Concurrent Backend Languages"
@@ -11,7 +11,7 @@ metadata:
 
 Production Go 1.23+ backend service engineering covering `http.Server` timeout hardening, `context.Context` deadline propagation, bounded `errgroup` fanout, wrapped errors, and graceful drain.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add stuccodukehunt/rs-axum-patterns@golang -y && node .agents/skills/golang/scripts/check-golang.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/golang/scripts/check-golang.mjs`, `.cursor/skills/golang/scripts/check-golang.mjs`, or `.claude/skills/golang/scripts/check-golang.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/golang/scripts/check-golang.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/golang/scripts/check-golang.mjs --json` (or `node .cursor/skills/golang/scripts/check-golang.mjs --json` / `node .claude/skills/golang/scripts/check-golang.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/golang/scripts/check-golang.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
