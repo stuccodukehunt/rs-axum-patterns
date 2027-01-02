@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 // check-java.mjs — Bespoke workspace & architecture diagnostic inspector for `java` (Java)
 // Stack: Java 21 LTS / Virtual Threads, Sealed Domain Types, Records & Bounded Concurrency
-// Repository Baseline Suite: stuccodukehunt/rs-axum-patterns (edition 15cfdfe50aad)
+// Repository Baseline Suite: stuccodukehunt/rust-axum-tokio-skills (edition 3fea39fe2b91)
 import fs from 'node:fs';
 import path from 'node:path';
-import minimist from 'minimist';
 
 const SKILL_SLUG = "java";
 const SKILL_TITLE = "Java";
 const STACK_LABEL = "Java 21 LTS / Virtual Threads, Sealed Domain Types, Records & Bounded Concurrency";
 const SCRIPT_NAME = "check-java.mjs";
-const REPO_BASELINE_SUITE = "stuccodukehunt/rs-axum-patterns#java@15cfdfe50aad";
+const REPO_BASELINE_SUITE = "stuccodukehunt/rust-axum-tokio-skills#java@3fea39fe2b91";
 const REFERENCE_TARGET_FILE = "src/main/java/com/acme/ledger/VirtualThreadBatchProcessor.java";
 const MAX_READ_BYTES = 256 * 1024;
 const SKIP_DIRS = new Set(['node_modules', '.git', 'target', '.venv', 'venv', 'dist', 'build', '.next']);
@@ -26,14 +25,28 @@ const BOUNDED_FUTURE_GET_TIMEOUT_AND_INTERRUPT_RESTORE_RE = /\.get\s*\(\s*itemTi
 const NO_SYNCHRONIZED_PINNING_IN_VIRTUAL_THREADS_HYGIENE_ANTI_RE = /\bsynchronized\s*\(/;
 
 function parseArgs(argv) {
-  const parsed = minimist(argv, { boolean: ['json', 'strict', 'schema'], string: ['cwd'] });
-  const rawCwd = parsed.cwd || (Array.isArray(parsed._) && parsed._[0]) || process.cwd();
-  return {
-    json: Boolean(parsed.json),
-    strict: Boolean(parsed.strict),
-    schema: Boolean(parsed.schema),
-    cwd: path.resolve(String(rawCwd)),
-  };
+  let json = false;
+  let strict = false;
+  let schema = false;
+  let cwd = process.cwd();
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--json') {
+      json = true;
+    } else if (arg === '--strict') {
+      strict = true;
+    } else if (arg === '--schema') {
+      schema = true;
+    } else if (arg === '--cwd' && i + 1 < argv.length) {
+      cwd = path.resolve(argv[i + 1]);
+      i += 1;
+    } else if (arg.startsWith('--cwd=')) {
+      cwd = path.resolve(arg.slice('--cwd='.length));
+    } else if (!arg.startsWith('-')) {
+      cwd = path.resolve(arg);
+    }
+  }
+  return { json, strict, schema, cwd };
 }
 
 function resolveWorkspaceRoot(inputDir) {

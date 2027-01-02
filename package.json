@@ -1,13 +1,13 @@
 {
-  "name": "@stuccodukehunt/rs-axum-patterns",
+  "name": "@stuccodukehunt/rust-axum-tokio-skills",
   "version": "2.4.1",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (axum, rust, tokio, rust-kit, sql).",
+  "description": "Production AI coding agent skills and workspace verification rules (rust, axum, tokio, sqlx, grpc).",
   "scripts": {
-    "check": "node skills/axum/scripts/check-axum.mjs --json",
-    "check:strict": "node skills/axum/scripts/check-axum.mjs --strict",
-    "test": "node skills/axum/scripts/check-axum.mjs --json"
+    "check": "node skills/rust/scripts/check-rust.mjs --json",
+    "check:strict": "node skills/rust/scripts/check-rust.mjs --strict",
+    "test": "node skills/rust/scripts/check-rust.mjs --json"
   }
 }

@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 // check-axum.mjs — Bespoke workspace & architecture diagnostic inspector for `axum` (Axum)
 // Stack: Rust / Axum 0.8 Router, Typed State, Tower Timeout/Limit Layers & IntoResponse Errors
-// Repository Baseline Suite: stuccodukehunt/rs-axum-patterns (edition 469b6dfb7bd7)
+// Repository Baseline Suite: stuccodukehunt/rust-axum-tokio-skills (edition e477cc160c2e)
 import fs from 'node:fs';
 import path from 'node:path';
-import minimist from 'minimist';
 
 const SKILL_SLUG = "axum";
 const SKILL_TITLE = "Axum";
 const STACK_LABEL = "Rust / Axum 0.8 Router, Typed State, Tower Timeout/Limit Layers & IntoResponse Errors";
 const SCRIPT_NAME = "check-axum.mjs";
-const REPO_BASELINE_SUITE = "stuccodukehunt/rs-axum-patterns#axum@469b6dfb7bd7";
+const REPO_BASELINE_SUITE = "stuccodukehunt/rust-axum-tokio-skills#axum@e477cc160c2e";
 const REFERENCE_TARGET_FILE = "src/http/axum_router.rs";
 const MAX_READ_BYTES = 256 * 1024;
 const SKIP_DIRS = new Set(['node_modules', '.git', 'target', '.venv', 'venv', 'dist', 'build', '.next']);
@@ -26,14 +25,28 @@ const HEALTHZ_BYPASS_AND_GRACEFUL_SHUTDOWN_RE = /\.route\s*\(\s*\"\/healthz\"\s*
 const NO_LEGACY_COLON_PATH_PARAM_IN_AXUM08_HYGIENE_ANTI_RE = /\.route\s*\(\s*\"\/[^\"]*:[a-zA-Z_][a-zA-Z0-9_]*\"/;
 
 function parseArgs(argv) {
-  const parsed = minimist(argv, { boolean: ['json', 'strict', 'schema'], string: ['cwd'] });
-  const rawCwd = parsed.cwd || (Array.isArray(parsed._) && parsed._[0]) || process.cwd();
-  return {
-    json: Boolean(parsed.json),
-    strict: Boolean(parsed.strict),
-    schema: Boolean(parsed.schema),
-    cwd: path.resolve(String(rawCwd)),
-  };
+  let json = false;
+  let strict = false;
+  let schema = false;
+  let cwd = process.cwd();
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--json') {
+      json = true;
+    } else if (arg === '--strict') {
+      strict = true;
+    } else if (arg === '--schema') {
+      schema = true;
+    } else if (arg === '--cwd' && i + 1 < argv.length) {
+      cwd = path.resolve(argv[i + 1]);
+      i += 1;
+    } else if (arg.startsWith('--cwd=')) {
+      cwd = path.resolve(arg.slice('--cwd='.length));
+    } else if (!arg.startsWith('-')) {
+      cwd = path.resolve(arg);
+    }
+  }
+  return { json, strict, schema, cwd };
 }
 
 function resolveWorkspaceRoot(inputDir) {

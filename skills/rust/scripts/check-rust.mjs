@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 // check-rust.mjs — Bespoke workspace & architecture diagnostic inspector for `rust` (Rust)
 // Stack: Rust 2021+ / Ownership Architecture, Validated Newtypes, Typed Errors & Checked Math
-// Repository Baseline Suite: stuccodukehunt/rs-axum-patterns (edition 194120a5e264)
+// Repository Baseline Suite: stuccodukehunt/rust-axum-tokio-skills (edition aecd9134cd46)
 import fs from 'node:fs';
 import path from 'node:path';
-import minimist from 'minimist';
 
 const SKILL_SLUG = "rust";
 const SKILL_TITLE = "Rust";
 const STACK_LABEL = "Rust 2021+ / Ownership Architecture, Validated Newtypes, Typed Errors & Checked Math";
 const SCRIPT_NAME = "check-rust.mjs";
-const REPO_BASELINE_SUITE = "stuccodukehunt/rs-axum-patterns#rust@194120a5e264";
+const REPO_BASELINE_SUITE = "stuccodukehunt/rust-axum-tokio-skills#rust@aecd9134cd46";
 const REFERENCE_TARGET_FILE = "src/domain/ledger_entry.rs";
 const MAX_READ_BYTES = 256 * 1024;
 const SKIP_DIRS = new Set(['node_modules', '.git', 'target', '.venv', 'venv', 'dist', 'build', '.next']);
@@ -26,14 +25,28 @@ const CHECKED_ARITHMETIC_MUST_USE_AND_WITH_CAPACITY_RE = /#\[must_use\][\s\S]*?\
 const NO_UNWRAP_OR_EXPECT_IN_RUST_DOMAIN_HYGIENE_ANTI_RE = /\.(?:unwrap|expect)\s*\(/;
 
 function parseArgs(argv) {
-  const parsed = minimist(argv, { boolean: ['json', 'strict', 'schema'], string: ['cwd'] });
-  const rawCwd = parsed.cwd || (Array.isArray(parsed._) && parsed._[0]) || process.cwd();
-  return {
-    json: Boolean(parsed.json),
-    strict: Boolean(parsed.strict),
-    schema: Boolean(parsed.schema),
-    cwd: path.resolve(String(rawCwd)),
-  };
+  let json = false;
+  let strict = false;
+  let schema = false;
+  let cwd = process.cwd();
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--json') {
+      json = true;
+    } else if (arg === '--strict') {
+      strict = true;
+    } else if (arg === '--schema') {
+      schema = true;
+    } else if (arg === '--cwd' && i + 1 < argv.length) {
+      cwd = path.resolve(argv[i + 1]);
+      i += 1;
+    } else if (arg.startsWith('--cwd=')) {
+      cwd = path.resolve(arg.slice('--cwd='.length));
+    } else if (!arg.startsWith('-')) {
+      cwd = path.resolve(arg);
+    }
+  }
+  return { json, strict, schema, cwd };
 }
 
 function resolveWorkspaceRoot(inputDir) {

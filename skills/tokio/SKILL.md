@@ -4,7 +4,7 @@ description: "Production Rust async backend architecture with Tokio covering `Jo
 license: MIT
 metadata:
   category: "Rust Backend"
-  version: "2.4.1"
+  version: "2.4.4"
 ---
 
 # Tokio
@@ -13,13 +13,13 @@ Production Rust async backend architecture with Tokio covering `JoinSet` task ow
 
 ## Quick Start & Implementation Workflow
 
-Install this skill and inspect the current workspace baseline:
+Inspect the current workspace baseline from your project root using the bundled read-only diagnostic script:
 
 ```console
-npx -y skills add stuccodukehunt/rs-axum-patterns@tokio -y && node .agents/skills/tokio/scripts/check-tokio.mjs --json
+node .agents/skills/tokio/scripts/check-tokio.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/tokio/scripts/check-tokio.mjs --json` (or `node .cursor/skills/tokio/scripts/check-tokio.mjs --json` / `node .claude/skills/tokio/scripts/check-tokio.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/tokio/scripts/check-tokio.mjs --json` (or `node .cursor/skills/tokio/scripts/check-tokio.mjs --json` / `node .claude/skills/tokio/scripts/check-tokio.mjs --json`, or resolve `scripts/check-tokio.mjs` relative to this `SKILL.md` folder when installed globally) from the workspace root first to inspect active manifests, compiler settings, and project structure before modifying files.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/tokio/scripts/check-tokio.mjs --strict` to verify all baseline gates pass before finalizing.
 

@@ -1,8 +1,8 @@
-# Rs Axum Patterns — Agent & Contributor Guide
+# Rust Axum Tokio Skills — Agent & Contributor Guide
 
 ## Overview
 
-This repository provides 12 domain-specific Agent Skills (`axum`, `rust`, `tokio`, `rust-kit`, `sql`, `rest-api`, `java`, `python`, `openapi`, `nodejs`, `golang`, `cpp`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
+This repository provides 8 domain-specific Agent Skills (`rust`, `axum`, `tokio`, `sqlx`, `grpc`, `java`, `kotlin`, `golang`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
 
 ## Repository Structure
 
@@ -16,11 +16,11 @@ This repository provides 12 domain-specific Agent Skills (`axum`, `rust`, `tokio
 Before editing or reviewing code in a workspace where these skills are installed, run the bundled diagnostic inspector to capture the current workspace baseline:
 
 ```console
-node .agents/skills/axum/scripts/check-axum.mjs --json
+node .agents/skills/rust/scripts/check-rust.mjs --json
 ```
 
 When working directly inside this repository clone, run:
 
 ```console
-node skills/axum/scripts/check-axum.mjs --json
+node skills/rust/scripts/check-rust.mjs --json
 ```
