@@ -1,6 +1,6 @@
 ---
 name: sql
-description: "Production relational SQL engineering covering keyset seek pagination, concurrent transactional outbox claiming with `FOR UPDATE SKIP LOCKED`, sargable predicates, `CREATE INDEX CONCURRENTLY`, and window functions."
+description: "Production relational SQL engineering covering keyset seek pagination, concurrent transactional outbox claiming with `FOR UPDATE SKIP LOCKED`, sargable predicates, `CREATE INDEX CONCURRENTLY`, and window functions (run `node .agents/skills/sql/scripts/check-sql.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "ORMs And Relational Databases"

@@ -1,6 +1,6 @@
 ---
 name: nodejs
-description: "Production Node.js 22 LTS backend runtime engineering covering HTTP keep-alive and header timeout tuning, AsyncLocalStorage correlation IDs, bounded body streaming, and zero-drop SIGTERM draining."
+description: "Production Node.js 22 LTS backend runtime engineering covering HTTP keep-alive and header timeout tuning, AsyncLocalStorage correlation IDs, bounded body streaming, and zero-drop SIGTERM draining (run `node .agents/skills/nodejs/scripts/check-nodejs.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "JavaScript & TypeScript Server Runtimes"

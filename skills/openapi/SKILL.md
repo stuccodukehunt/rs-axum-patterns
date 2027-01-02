@@ -1,6 +1,6 @@
 ---
 name: openapi
-description: "Contract-first OpenAPI 3.1.0 API specification engineering with JSON Schema 2020-12 typing, RFC 9457 Problem Details error models, idempotent write headers, and breaking-change lint gates."
+description: "Contract-first OpenAPI 3.1.0 API specification engineering with JSON Schema 2020-12 typing, RFC 9457 Problem Details error models, idempotent write headers, and breaking-change lint gates (run `node .agents/skills/openapi/scripts/check-openapi.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "API Specifications & Contracts"

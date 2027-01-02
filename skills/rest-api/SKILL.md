@@ -1,6 +1,6 @@
 ---
 name: rest-api
-description: "Production HTTP REST API architecture covering opaque cursor pagination, optimistic concurrency via `ETag`/`If-Match`, request-hashed `Idempotency-Key` guards, and RFC 9457 Problem Details."
+description: "Production HTTP REST API architecture covering opaque cursor pagination, optimistic concurrency via `ETag`/`If-Match`, request-hashed `Idempotency-Key` guards, and RFC 9457 Problem Details (run `node .agents/skills/rest-api/scripts/check-rest-api.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "HTTP API Architecture"

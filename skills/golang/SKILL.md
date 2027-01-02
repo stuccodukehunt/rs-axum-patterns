@@ -1,6 +1,6 @@
 ---
 name: golang
-description: "Production Go 1.23+ backend service engineering covering `http.Server` timeout hardening, `context.Context` deadline propagation, bounded `errgroup` fanout, wrapped errors, and graceful drain."
+description: "Production Go 1.23+ backend service engineering covering `http.Server` timeout hardening, `context.Context` deadline propagation, bounded `errgroup` fanout, wrapped errors, and graceful drain (run `node .agents/skills/golang/scripts/check-golang.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Systems & Concurrent Backend Languages"
