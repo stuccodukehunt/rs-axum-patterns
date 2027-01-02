@@ -4,7 +4,7 @@ description: "Production relational SQL engineering covering keyset seek paginat
 license: MIT
 metadata:
   category: "ORMs And Relational Databases"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # SQL

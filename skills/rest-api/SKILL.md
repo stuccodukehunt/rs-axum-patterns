@@ -4,7 +4,7 @@ description: "Production HTTP REST API architecture covering opaque cursor pagin
 license: MIT
 metadata:
   category: "HTTP API Architecture"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # REST API

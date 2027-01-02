@@ -4,7 +4,7 @@ description: "Production Go 1.23+ backend service engineering covering `http.Ser
 license: MIT
 metadata:
   category: "Systems & Concurrent Backend Languages"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Go (Golang)

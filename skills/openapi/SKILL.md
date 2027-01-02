@@ -4,7 +4,7 @@ description: "Contract-first OpenAPI 3.1.0 API specification engineering with JS
 license: MIT
 metadata:
   category: "API Specifications & Contracts"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # OpenAPI

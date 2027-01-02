@@ -4,7 +4,7 @@ description: "Production Node.js 22 LTS backend runtime engineering covering HTT
 license: MIT
 metadata:
   category: "JavaScript & TypeScript Server Runtimes"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Node.js
