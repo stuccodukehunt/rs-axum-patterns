@@ -8,5 +8,8 @@
     "check": "node scripts/check-sqlx.mjs --json",
     "check:strict": "node scripts/check-sqlx.mjs --strict",
     "check:schema": "node scripts/check-sqlx.mjs --schema"
+  },
+  "dependencies": {
+    "minimist": "^1.2.8"
   }
 }
