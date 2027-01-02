@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (rust, axum, tokio, sqlx, grpc).",
+  "description": "Production AI coding agent skills and workspace verification rules (rust, axum, tokio, rust-kit, sqlx).",
   "scripts": {
     "check": "node skills/rust/scripts/check-rust.mjs --json",
     "check:strict": "node skills/rust/scripts/check-rust.mjs --strict",

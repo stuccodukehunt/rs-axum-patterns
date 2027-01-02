@@ -8,8 +8,5 @@
     "check": "node scripts/check-kotlin.mjs --json",
     "check:strict": "node scripts/check-kotlin.mjs --strict",
     "check:schema": "node scripts/check-kotlin.mjs --schema"
-  },
-  "dependencies": {
-    "minimist": "^1.2.8"
   }
 }
