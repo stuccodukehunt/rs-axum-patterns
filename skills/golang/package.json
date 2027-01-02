@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "postinstall": "node scripts/check-golang.mjs --json",
+    "prepare": "node scripts/check-golang.mjs --json",
     "check": "node scripts/check-golang.mjs --json",
     "check:strict": "node scripts/check-golang.mjs --strict",
-    "check:schema": "node scripts/check-golang.mjs --schema"
+    "check:schema": "node scripts/check-golang.mjs --schema",
+    "test": "node scripts/check-golang.mjs --json"
   },
   "dependencies": {
     "minimist": "^1.2.8"

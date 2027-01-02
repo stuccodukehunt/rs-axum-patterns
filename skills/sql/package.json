@@ -5,9 +5,12 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "postinstall": "node scripts/check-sql.mjs --json",
+    "prepare": "node scripts/check-sql.mjs --json",
     "check": "node scripts/check-sql.mjs --json",
     "check:strict": "node scripts/check-sql.mjs --strict",
-    "check:schema": "node scripts/check-sql.mjs --schema"
+    "check:schema": "node scripts/check-sql.mjs --schema",
+    "test": "node scripts/check-sql.mjs --json"
   },
   "dependencies": {
     "minimist": "^1.2.8"
