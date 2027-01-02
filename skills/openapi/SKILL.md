@@ -126,27 +126,27 @@ components:
 
 ## OpenAPI Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing OpenAPI modules, use the bundled read-only workspace inspector to inspect `specs/payments-openapi-3.1.yaml`, `openapi.yaml`, `package.json`, target `*.yaml, *.yml` files, and OpenAPI architectural gates (`openapi31HeaderAndIdempotencyKeyParam`, `rfc9457ProblemDetailsErrorResponses`, `strictAdditionalPropertiesFalseAndJsonSchemaNullUnion`, `noDeprecatedOpenApi30NullableKeywordHygiene`) before modifying files:
+When implementing, refactoring, or auditing OpenAPI modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `specs/payments-openapi-3.1.yaml`, `openapi.yaml`, `package.json`, target `*.yaml, *.yml` files, and OpenAPI architectural gates (`openapi31HeaderAndIdempotencyKeyParam`, `rfc9457ProblemDetailsErrorResponses`, `strictAdditionalPropertiesFalseAndJsonSchemaNullUnion`, `noDeprecatedOpenApi30NullableKeywordHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/openapi/scripts/check-openapi.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/openapi` or `.claude/skills/openapi`, run the corresponding `scripts/check-openapi.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/openapi`, `.claude/skills/openapi`, `.windsurf/skills/openapi`, or `skills/openapi`, replace `.agents/skills/openapi` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`openapi31SpecYamlReady`, `targetFilesFound`, `openapi31HeaderAndIdempotencyKeyParam`, `rfc9457ProblemDetailsErrorResponses`, `strictAdditionalPropertiesFalseAndJsonSchemaNullUnion`, `noDeprecatedOpenApi30NullableKeywordHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`openapi31SpecYamlReady`, `targetFilesFound`, `openapi31HeaderAndIdempotencyKeyParam`, `rfc9457ProblemDetailsErrorResponses`, `strictAdditionalPropertiesFalseAndJsonSchemaNullUnion`, `noDeprecatedOpenApi30NullableKeywordHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `openapi31SpecYamlReady`, `targetFilesFound`, `openapi31HeaderAndIdempotencyKeyParam`, `rfc9457ProblemDetailsErrorResponses`, `strictAdditionalPropertiesFalseAndJsonSchemaNullUnion`, or `noDeprecatedOpenApi30NullableKeywordHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved OpenAPI manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect existing OpenAPI specification root files, Spectral/Redocly rulesets, and SDK codegen targets before altering schemas or endpoints. Run `node .agents/skills/openapi/scripts/check-openapi.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/openapi/scripts/check-openapi.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect existing OpenAPI specification root files, Spectral/Redocly rulesets, and SDK codegen targets before altering schemas or endpoints.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/openapi/scripts/check-openapi.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/openapi/scripts/check-openapi.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

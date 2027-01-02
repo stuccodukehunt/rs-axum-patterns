@@ -122,27 +122,27 @@ export async function createOrderIdempotent(store: OrderStore, idempotencyKey: s
 
 ## REST API Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing REST API modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and REST API architectural gates (`rfc9457ProblemJsonAndKeysetCursor`, `strongIfMatchEtagOptimisticConcurrency`, `idempotencyKeyBodyHashConflictCheck`, `noUnboundedSqlOffsetPaginationInRestApiHygiene`) before modifying files:
+When implementing, refactoring, or auditing REST API modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and REST API architectural gates (`rfc9457ProblemJsonAndKeysetCursor`, `strongIfMatchEtagOptimisticConcurrency`, `idempotencyKeyBodyHashConflictCheck`, `noUnboundedSqlOffsetPaginationInRestApiHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/rest-api/scripts/check-rest-api.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/rest-api` or `.claude/skills/rest-api`, run the corresponding `scripts/check-rest-api.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/rest-api`, `.claude/skills/rest-api`, `.windsurf/skills/rest-api`, or `skills/rest-api`, replace `.agents/skills/rest-api` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`restApiTsConfigReady`, `targetFilesFound`, `rfc9457ProblemJsonAndKeysetCursor`, `strongIfMatchEtagOptimisticConcurrency`, `idempotencyKeyBodyHashConflictCheck`, `noUnboundedSqlOffsetPaginationInRestApiHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`restApiTsConfigReady`, `targetFilesFound`, `rfc9457ProblemJsonAndKeysetCursor`, `strongIfMatchEtagOptimisticConcurrency`, `idempotencyKeyBodyHashConflictCheck`, `noUnboundedSqlOffsetPaginationInRestApiHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `restApiTsConfigReady`, `targetFilesFound`, `rfc9457ProblemJsonAndKeysetCursor`, `strongIfMatchEtagOptimisticConcurrency`, `idempotencyKeyBodyHashConflictCheck`, or `noUnboundedSqlOffsetPaginationInRestApiHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved REST API manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect route handlers, pagination query parameters, ETag headers, and error serialization middleware before changing REST endpoints. Run `node .agents/skills/rest-api/scripts/check-rest-api.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/rest-api/scripts/check-rest-api.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect route handlers, pagination query parameters, ETag headers, and error serialization middleware before changing REST endpoints.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/rest-api/scripts/check-rest-api.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/rest-api/scripts/check-rest-api.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

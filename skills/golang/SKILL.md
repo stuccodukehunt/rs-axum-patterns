@@ -127,27 +127,27 @@ func NewHardenedServer(addr string, handler http.Handler) *http.Server {
 
 ## Go (Golang) Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Go (Golang) modules, use the bundled read-only workspace inspector to inspect `go.mod`, `go.sum`, `.golangci.yml`, target `*.go` files, and Go (Golang) architectural gates (`maxBytesReaderAndHardenedHttpServer`, `boundedErrgroupWithContextAndTimeout`, `errorWrappingErrorsIsAndSlogContext`, `noDefaultHttpListenAndServeWithoutTimeoutsHygiene`) before modifying files:
+When implementing, refactoring, or auditing Go (Golang) modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `go.mod`, `go.sum`, `.golangci.yml`, target `*.go` files, and Go (Golang) architectural gates (`maxBytesReaderAndHardenedHttpServer`, `boundedErrgroupWithContextAndTimeout`, `errorWrappingErrorsIsAndSlogContext`, `noDefaultHttpListenAndServeWithoutTimeoutsHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/golang/scripts/check-golang.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/golang` or `.claude/skills/golang`, run the corresponding `scripts/check-golang.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/golang`, `.claude/skills/golang`, `.windsurf/skills/golang`, or `skills/golang`, replace `.agents/skills/golang` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`golangModAndErrgroupReady`, `targetFilesFound`, `maxBytesReaderAndHardenedHttpServer`, `boundedErrgroupWithContextAndTimeout`, `errorWrappingErrorsIsAndSlogContext`, `noDefaultHttpListenAndServeWithoutTimeoutsHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`golangModAndErrgroupReady`, `targetFilesFound`, `maxBytesReaderAndHardenedHttpServer`, `boundedErrgroupWithContextAndTimeout`, `errorWrappingErrorsIsAndSlogContext`, `noDefaultHttpListenAndServeWithoutTimeoutsHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `golangModAndErrgroupReady`, `targetFilesFound`, `maxBytesReaderAndHardenedHttpServer`, `boundedErrgroupWithContextAndTimeout`, `errorWrappingErrorsIsAndSlogContext`, or `noDefaultHttpListenAndServeWithoutTimeoutsHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Go (Golang) manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `go.mod`, `http.Server` timeout initialization, and goroutine ownership boundaries before modifying Go request handlers. Run `node .agents/skills/golang/scripts/check-golang.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/golang/scripts/check-golang.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `go.mod`, `http.Server` timeout initialization, and goroutine ownership boundaries before modifying Go request handlers.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/golang/scripts/check-golang.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/golang/scripts/check-golang.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
