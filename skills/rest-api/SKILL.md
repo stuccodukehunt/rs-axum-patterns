@@ -1,6 +1,6 @@
 ---
 name: rest-api
-description: "Production HTTP REST API architecture covering opaque cursor pagination, optimistic concurrency via `ETag`/`If-Match`, request-hashed `Idempotency-Key` guards, and RFC 9457 Problem Details (run `node .agents/skills/rest-api/scripts/check-rest-api.mjs --json` first to inspect workspace baseline)"
+description: "Production HTTP REST API architecture covering opaque cursor pagination, optimistic concurrency via `ETag`/`If-Match`, request-hashed `Idempotency-Key` guards, and RFC 9457 Problem Details."
 license: MIT
 metadata:
   category: "HTTP API Architecture"
@@ -11,15 +11,19 @@ metadata:
 
 Production HTTP REST API architecture covering opaque cursor pagination, optimistic concurrency via `ETag`/`If-Match`, request-hashed `Idempotency-Key` guards, and RFC 9457 Problem Details.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-rest-api.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add stuccodukehunt/rs-axum-patterns@rest-api -y && node .agents/skills/rest-api/scripts/check-rest-api.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/rest-api/scripts/check-rest-api.mjs`, `.cursor/skills/rest-api/scripts/check-rest-api.mjs`, or `.claude/skills/rest-api/scripts/check-rest-api.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/rest-api/scripts/check-rest-api.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/rest-api/scripts/check-rest-api.mjs --json` or `node .cursor/skills/rest-api/scripts/check-rest-api.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-rest-api.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

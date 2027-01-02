@@ -1,6 +1,6 @@
 ---
 name: sql
-description: "Production relational SQL engineering covering keyset seek pagination, concurrent transactional outbox claiming with `FOR UPDATE SKIP LOCKED`, sargable predicates, `CREATE INDEX CONCURRENTLY`, and window functions (run `node .agents/skills/sql/scripts/check-sql.mjs --json` first to inspect workspace baseline)"
+description: "Production relational SQL engineering covering keyset seek pagination, concurrent transactional outbox claiming with `FOR UPDATE SKIP LOCKED`, sargable predicates, `CREATE INDEX CONCURRENTLY`, and window functions."
 license: MIT
 metadata:
   category: "ORMs And Relational Databases"
@@ -11,15 +11,19 @@ metadata:
 
 Production relational SQL engineering covering keyset seek pagination, concurrent transactional outbox claiming with `FOR UPDATE SKIP LOCKED`, sargable predicates, `CREATE INDEX CONCURRENTLY`, and window functions.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-sql.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add stuccodukehunt/rs-axum-patterns@sql -y && node .agents/skills/sql/scripts/check-sql.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/sql/scripts/check-sql.mjs`, `.cursor/skills/sql/scripts/check-sql.mjs`, or `.claude/skills/sql/scripts/check-sql.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/sql/scripts/check-sql.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/sql/scripts/check-sql.mjs --json` or `node .cursor/skills/sql/scripts/check-sql.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-sql.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

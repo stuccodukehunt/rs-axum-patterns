@@ -1,6 +1,6 @@
 ---
 name: golang
-description: "Production Go 1.23+ backend service engineering covering `http.Server` timeout hardening, `context.Context` deadline propagation, bounded `errgroup` fanout, wrapped errors, and graceful drain (run `node .agents/skills/golang/scripts/check-golang.mjs --json` first to inspect workspace baseline)"
+description: "Production Go 1.23+ backend service engineering covering `http.Server` timeout hardening, `context.Context` deadline propagation, bounded `errgroup` fanout, wrapped errors, and graceful drain."
 license: MIT
 metadata:
   category: "Systems & Concurrent Backend Languages"
@@ -11,15 +11,19 @@ metadata:
 
 Production Go 1.23+ backend service engineering covering `http.Server` timeout hardening, `context.Context` deadline propagation, bounded `errgroup` fanout, wrapped errors, and graceful drain.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-golang.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add stuccodukehunt/rs-axum-patterns@golang -y && node .agents/skills/golang/scripts/check-golang.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/golang/scripts/check-golang.mjs`, `.cursor/skills/golang/scripts/check-golang.mjs`, or `.claude/skills/golang/scripts/check-golang.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/golang/scripts/check-golang.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/golang/scripts/check-golang.mjs --json` or `node .cursor/skills/golang/scripts/check-golang.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-golang.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

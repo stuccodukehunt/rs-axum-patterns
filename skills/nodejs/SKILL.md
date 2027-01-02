@@ -1,6 +1,6 @@
 ---
 name: nodejs
-description: "Production Node.js 22 LTS backend runtime engineering covering HTTP keep-alive and header timeout tuning, AsyncLocalStorage correlation IDs, bounded body streaming, and zero-drop SIGTERM draining (run `node .agents/skills/nodejs/scripts/check-nodejs.mjs --json` first to inspect workspace baseline)"
+description: "Production Node.js 22 LTS backend runtime engineering covering HTTP keep-alive and header timeout tuning, AsyncLocalStorage correlation IDs, bounded body streaming, and zero-drop SIGTERM draining."
 license: MIT
 metadata:
   category: "JavaScript & TypeScript Server Runtimes"
@@ -11,15 +11,19 @@ metadata:
 
 Production Node.js 22 LTS backend runtime engineering covering HTTP keep-alive and header timeout tuning, AsyncLocalStorage correlation IDs, bounded body streaming, and zero-drop SIGTERM draining.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-nodejs.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add stuccodukehunt/rs-axum-patterns@nodejs -y && node .agents/skills/nodejs/scripts/check-nodejs.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/nodejs/scripts/check-nodejs.mjs`, `.cursor/skills/nodejs/scripts/check-nodejs.mjs`, or `.claude/skills/nodejs/scripts/check-nodejs.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/nodejs/scripts/check-nodejs.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/nodejs/scripts/check-nodejs.mjs --json` or `node .cursor/skills/nodejs/scripts/check-nodejs.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-nodejs.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

@@ -1,6 +1,6 @@
 ---
 name: openapi
-description: "Contract-first OpenAPI 3.1.0 API specification engineering with JSON Schema 2020-12 typing, RFC 9457 Problem Details error models, idempotent write headers, and breaking-change lint gates (run `node .agents/skills/openapi/scripts/check-openapi.mjs --json` first to inspect workspace baseline)"
+description: "Contract-first OpenAPI 3.1.0 API specification engineering with JSON Schema 2020-12 typing, RFC 9457 Problem Details error models, idempotent write headers, and breaking-change lint gates."
 license: MIT
 metadata:
   category: "API Specifications & Contracts"
@@ -11,15 +11,19 @@ metadata:
 
 Contract-first OpenAPI 3.1.0 API specification engineering with JSON Schema 2020-12 typing, RFC 9457 Problem Details error models, idempotent write headers, and breaking-change lint gates.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-openapi.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add stuccodukehunt/rs-axum-patterns@openapi -y && node .agents/skills/openapi/scripts/check-openapi.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/openapi/scripts/check-openapi.mjs`, `.cursor/skills/openapi/scripts/check-openapi.mjs`, or `.claude/skills/openapi/scripts/check-openapi.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/openapi/scripts/check-openapi.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/openapi/scripts/check-openapi.mjs --json` or `node .cursor/skills/openapi/scripts/check-openapi.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-openapi.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
